@@ -1,6 +1,6 @@
-//Note 1:
 #include <stdio.h>
 
+//***Note 1: use of format specifiers. left and right alignment.                                                                                                                                                                                
 // int main(void){
 //     //side-by-side comparision of %s, %6s, %-6s
 //     printf("%s\n", "H");
@@ -17,7 +17,7 @@
 */
 
 
-//Note 2: scanf() use with different separators and input format
+//***Note 2: scanf() use with different separators and input format, use of combination of fgets() amd sscanf() with scanset-%[^read-until]
 
 
 //example 1: space separated
@@ -71,36 +71,47 @@ Address: br879
 //     return 0;
 // }
 
+/*Output:
+Give your name, address, nationality, age, grade, gender exactly as this given format. (e.g: AB wolf2665 Bangladeshi 27-5-M)
+AB wolf60 Bengali 27-5-M
+Name: AB
+Address: wolf60
+Nationality: Bengali
+Age: 27
+Grade: 5.00
+Gender: M
+*/
+
 
 //Example 3: Let's try that fgets() and sscanf() combo with scanset %[^read-until] for %s
 
-int main(void){
+// int main(void){
     
-    char input_buffer[100] ="";
+//     char input_buffer[100] ="";
 
-    char name[25] = "";
-    char address[25] = "";
-    char nationality[25] ="";
-    int age = 0;
-    float grade_avg = 0.0f;
-    char gender = '\0';
+//     char name[25] = "";
+//     char address[25] = "";
+//     char nationality[25] ="";
+//     int age = 0;
+//     float grade_avg = 0.0f;
+//     char gender = '\0';
 
 
-    printf("Give your input exactly in this format- (e.g; name,address-age gender,nationality-grade_avg)\n");
+//     printf("Give your input exactly in this format- (e.g; name,address-age gender,nationality-grade_avg)\n");
 
-    fgets(input_buffer, sizeof(input_buffer), stdin);
-    sscanf(input_buffer, "%[^,],%[^-]-%d %c,%[^-]-%f", name, address, &age, &gender, nationality, &grade_avg);
+//     fgets(input_buffer, sizeof(input_buffer), stdin);
+//     sscanf(input_buffer, "%[^,],%[^-]-%d %c,%[^-]-%f", name, address, &age, &gender, nationality, &grade_avg);
 
-    // printf("%s,%s-%d %c,%s-%.2f", name, address, age, gender, nationality, grade_avg);
-    printf("Name: %s\n", name);
-    printf("Address: %s\n", address);
-    printf("Age: %d\n", age);
-    printf("Gender: %c\n", gender);
-    printf("Nationality: %s\n", nationality);
-    printf("Gpa: %.2f\n", grade_avg);
+//     // printf("%s,%s-%d %c,%s-%.2f", name, address, age, gender, nationality, grade_avg);
+//     printf("Name: %s\n", name);
+//     printf("Address: %s\n", address);
+//     printf("Age: %d\n", age);
+//     printf("Gender: %c\n", gender);
+//     printf("Nationality: %s\n", nationality);
+//     printf("Gpa: %.2f\n", grade_avg);
     
-    return 0;
-}
+//     return 0;
+// }
 
 /*OUTPUT
 Give your input exactly in this format- (e.g; name,address-age gender,nationality-grade_avg)
@@ -115,6 +126,117 @@ Gpa: 5.00
 
 /*git message here: "/*  Correct usage of fgets() and sscanf() combination with help of scanset-%[^read-until].... Because string specifier %s does not work with comma separator or dash separator in scanf(). means scanf(""%s,%s,%s %s-%s"") is not valid while scanf(""%d,%d-%f %f"") appears to be valid. So we took the input as desired format using fgets() as a whole line then used sscanf to take values from that line using scanset for %s, because %s does not support spaces, and assigned those values to designated variables. "
 */
+
+
+//***Note 3: Leap year logic
+// if((input_year % 400 == 0) || (input_year % 4 == 0 && input_year % 100 != 0))
+
+
+//***Note 4: generating random number in a range
+// array[i] = MIN_RAND + rand() % (MAX_RAND - MIN_RAND + 1);
+
+//practice 1:
+
+// #include <stdlib.h>
+// #include <time.h>
+
+// #define MAX_RAND 40
+// #define MIN_RAND -40
+
+// int main(void){
+//     int array[15];
+//     srand(time(NULL));
+
+//     for(int i = 0; i < 15; i++){
+//         array[i] = MIN_RAND + rand() % (MAX_RAND - MIN_RAND + 1);
+//         printf("%d\n", array[i]);
+//     }
+    
+//     return 0;
+// }
+
+
+
+//***Note 5: create reverse array from original array
+//  reversed_array[i] = original_array[ARRAY_SIZE - 1 - i];
+
+
+
+//*****Note 6: strlen, strcpy, strcmp, strcat, strchr, strstr, strtok -> using string.h library and manual conversion as well
+
+#include <string.h>
+
+//first: strlen....
+/*
+int main(void){
+    // char array[25] = "Hello c programming";  // 19
+    // char array[25] = {"I am inside this brace"}; // 22
+    char array[25] = {'i', 'L', 'Y', '\0'}; // 3
+
+
+    int length = strlen(array);
+
+    printf("%d", length);
+
+    return 0;
+}
+*/    
+
+/*
+// Manual
+
+int main(void){
+    
+    char array[25] = "Hello c programming";
+
+    int i = 0;
+    int length = 0;
+
+    while(array[i] != '\0'){
+
+         i++;
+         length++;
+
+    }
+
+    printf("%d", length); // 19
+
+    return 0;
+}
+*/
+
+// Second: strcpy....
+
+/*
+int main(void){
+     
+    char array[100] = "I love programming, i hope to find a career path in future";
+    char dest[100] = "";
+
+    strcpy(dest, array);
+
+    printf("%s\n", dest);
+
+
+    //Manual 
+    
+    int i = 0;
+    while(array[i] != '\0'){
+         
+        dest[i] = array[i];
+        i++;
+    
+    }
+    printf("%s", dest);
+    
+    return 0;
+}
+*/
+
+
+
+
+
 
 
 
