@@ -173,7 +173,6 @@ int main(void){
     // char array[25] = {"I am inside this brace"}; // 22
     char array[25] = {'i', 'L', 'Y', '\0'}; // 3
 
-
     int length = strlen(array);
 
     printf("%d", length);
@@ -219,8 +218,7 @@ int main(void){
 
 
     //Manual 
-    
-    int i = 0;
+     int i = 0;
     while(array[i] != '\0'){
          
         dest[i] = array[i];
@@ -233,6 +231,77 @@ int main(void){
 }
 */
 
+// third: strcmp....
+
+/*
+int main(void){
+
+    char array1[250] = "I have to compare you, i am sorry.";
+    char array2[250] = "I am the one people used to comare others with.";
+    char array1cpy[250] = "I have to compare you, i am sorry.";
+
+    // printf("%d\n", strcmp(array1, array2)); // 1 when not equal
+    // printf("%d", strcmp(array1, array1cpy)); // 0 equal
+
+    //Manual
+
+    int i = 0;
+    while(array1[i] != '\0'){
+        if(array1[i] != array1cpy[i]){
+            printf("not equal\n");
+            return 1;
+        }
+        else{
+            i++;
+        }
+     }
+     
+     printf("equal\n");
+     return 0;
+}
+*/     
+
+// fourth: strcat.....
+
+/*
+int main(void){
+    
+    char array[50] = "I love ";
+    char add_text[50] = "Bananas";
+
+    strcat(array, add_text);
+
+    printf("%s\n", array);
+
+    //Manual
+
+    int length_of_array = strlen(array);
+
+    int i = 0;
+    while(add_text[i] != '\0'){
+        array[length_of_array + i] = add_text[i];
+        i++;
+    }
+
+    array[length_of_array + i] = '\0';
+
+    printf("%s", array);
+
+    return 0;
+}
+*/
+
+
+int main(void){
+    
+    int price = 0;
+    char gender = 'M';
+    char nationality[25] = "Bangladeshi";
+    float grade = 3.99;
+    double pi = 3.15197276;
+
+    return 0;
+}
 
 
 
